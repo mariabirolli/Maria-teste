@@ -12,4 +12,7 @@ const html = le('app.html')
   .replace('</body>', () => `<script>\nwindow.desafogaDemo = true;\n${le('app.js')}</script>\n</body>`);
 mkdirSync('data', { recursive: true });
 writeFileSync('data/demo.html', html);
+// Cópia servida pelo GitHub Pages
+mkdirSync('docs', { recursive: true });
+writeFileSync('docs/index.html', html);
 console.log('Pronto: data/demo.html');
