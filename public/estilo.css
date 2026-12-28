@@ -1,5 +1,8 @@
-@font-face{font-family:Gabarito;src:url(fonts/gabarito.woff2) format('woff2');font-weight:400 900;font-display:swap}
-@font-face{font-family:Figtree;src:url(fonts/figtree.woff2) format('woff2');font-weight:300 900;font-display:swap}
+/* Um arquivo por peso: fontes variáveis saem com letras encavaladas em navegadores antigos */
+@font-face{font-family:Gabarito;src:url(fonts/gabarito-700.woff2) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:Figtree;src:url(fonts/figtree-400.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Figtree;src:url(fonts/figtree-600.woff2) format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:Figtree;src:url(fonts/figtree-700.woff2) format('woff2');font-weight:700;font-display:swap}
 :root{color-scheme:light dark;
  --fundo:light-dark(#fff,#1d0d16);--tinta:light-dark(#2f0b1e,#fbe9f0);--suave:light-dark(#76566a,#c9a5b7);--linha:light-dark(#ecdbe3,#432535);
  --campo:light-dark(#ffb5cd,#571236);--papel:light-dark(#fff,#2a1420);--forte:light-dark(#c2134f,#ff7fa8);--sobre:light-dark(#fff,#2f0b1e);--hoje:light-dark(#ffe9f0,#3a1628)}
@@ -9,7 +12,7 @@
 html{height:100%;-webkit-text-size-adjust:100%}
 body{margin:0;min-height:100%;background:var(--fundo);color:var(--tinta);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Gabarito,Figtree,sans-serif;line-height:1.08;margin:0;text-wrap:balance}
-h1{font-size:clamp(30px,5vw,46px);font-weight:700}h2{font-size:23px;font-weight:650}h3{font-size:18px;font-weight:650}
+h1{font-size:30px;font-weight:700}h2{font-size:23px;font-weight:700}h3{font-size:18px;font-weight:700}
 p{margin:0}a{color:var(--forte)}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer;min-height:44px;border:0;background:none;border-radius:12px;padding:0 14px}
@@ -17,7 +20,7 @@ button:disabled{opacity:.55;cursor:default}
 :focus-visible{outline:3px solid var(--forte);outline-offset:2px}
 .botao,button.botao{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:14px;background:var(--forte);color:var(--sobre);font-weight:700;text-decoration:none}
 .botao.leve{background:none;color:var(--tinta);box-shadow:inset 0 0 0 2px currentColor}
-.larg{width:min(1240px,100%);margin-inline:auto;padding-inline:clamp(16px,4vw,40px)}
+.larg{width:100%;max-width:1240px;margin-inline:auto;padding-left:16px;padding-right:16px}@media(min-width:700px){.larg{padding-left:40px;padding-right:40px}}
 .topo{background:var(--campo)}
 .topo .larg{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:12px}
 .marca{font:700 22px/1 Gabarito,sans-serif;color:var(--tinta);text-decoration:none}
@@ -35,7 +38,8 @@ input:not([type=checkbox]),select,textarea{width:100%;min-height:46px;padding:9p
 .resultado{margin-top:18px;background:var(--papel);border-radius:18px;padding:16px 18px}
 .resultado ul{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:4px}
 .resultado .cab{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 12px}
-.resultado li button{width:100%;display:grid;grid-template-columns:24px 1fr auto;gap:10px;align-items:center;text-align:left;padding:4px 0}
+.resultado li button{display:block;width:100%;padding:0}
+.resultado li button>span{min-height:44px;display:grid;grid-template-columns:24px 1fr auto;gap:10px;align-items:center;text-align:left;padding:4px 0}
 .resultado li small{color:var(--suave);font-size:14px;text-align:right}
 
 /* navegação */
@@ -85,7 +89,7 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
  .dia .item{grid-template-columns:26px 1fr}.dia .item>button{padding:7px 2px;font-size:15px}
 }
 .bloco{display:grid;gap:4px}
-.lista{display:grid;gap:0 28px;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr))}
+.lista{display:grid;gap:0 28px;grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
 .atraso{background:var(--hoje);border-radius:18px;padding:16px}
 .total{font-size:16px}.total b{font:700 21px Gabarito,sans-serif}
 
@@ -93,7 +97,7 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .mes{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
 .mes .ds{text-align:center;font-size:14px;font-weight:600;color:var(--suave);padding-bottom:4px}
 .mes button{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:3px;min-height:54px;padding:5px;border-radius:10px;text-align:left;box-shadow:inset 0 0 0 1px var(--linha)}
-.mes button>span:first-child{font-weight:650;font-size:15px}
+.mes button>span:first-child{font-weight:700;font-size:15px}
 .mes .fora{opacity:.45}.mes .hj{background:var(--hoje)}.mes [aria-pressed=true]{box-shadow:inset 0 0 0 2.5px var(--forte)}
 .pontos{display:flex;flex-wrap:wrap;gap:3px}.pontos i{width:7px;height:7px;border-radius:50%}
 .tit{display:none}
@@ -104,13 +108,21 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .setores{columns:3 320px;column-gap:28px}
 .setor{break-inside:avoid;padding-bottom:26px}
 .setor h3{display:flex;align-items:center;gap:9px;padding-bottom:6px;border-bottom:1.5px solid var(--linha);margin-bottom:4px}
-.setor h3 small{margin-left:auto;font:500 14px Figtree;color:var(--suave)}
+.setor h3 small{margin-left:auto;font:400 14px Figtree;color:var(--suave)}
 
-dialog{border:0;border-radius:22px;padding:22px;width:min(520px,calc(100% - 24px));max-height:calc(100% - 24px);background:var(--papel);color:var(--tinta)}
+dialog{border:0;border-radius:22px;padding:22px;width:calc(100% - 24px);max-width:520px;max-height:calc(100% - 24px);background:var(--papel);color:var(--tinta)}
 dialog::backdrop{background:#2f0b1e99}
 dialog form{display:grid;gap:14px}
 .dois{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .acoes{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.acoes .botao{margin-left:auto}
-.recado{position:fixed;left:50%;translate:-50% 0;bottom:max(18px,env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:6px;max-width:calc(100% - 24px);width:max-content;background:var(--tinta);color:var(--fundo);border-radius:14px;padding:4px 6px 4px 16px;min-height:52px;z-index:9}
+.recado{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;display:flex;align-items:center;gap:6px;max-width:calc(100% - 24px);width:max-content;background:var(--tinta);color:var(--fundo);border-radius:14px;padding:4px 6px 4px 16px;min-height:52px;z-index:9}
 .recado button{font-weight:700;text-decoration:underline}
 @media(min-width:1000px){.filtros{flex-wrap:wrap}.dia .item b{hyphens:auto}.dia .item{grid-template-columns:25px 1fr;gap:2px}.dia .item>button{padding-inline:3px 0}}
+@media(min-width:700px){h1{font-size:44px}}
+/* Navegadores antigos: <dialog> e espaços entre itens lado a lado (antigo.js liga estas regras) */
+dialog:not([open]){display:none}
+.sem-dialogo dialog[open]{display:block;position:fixed;z-index:20;left:0;right:0;top:12px;margin:0 auto;overflow-y:auto;box-shadow:0 0 0 3000px #2f0b1e99}
+.sem-gap .linha>*+*,.sem-gap .topo .larg>*+*,.sem-gap .abas>*+*,.sem-gap .periodo>*+*,.sem-gap .filtros>*+*,.sem-gap .meta>*+*,.sem-gap .setor h3>*+*,.sem-gap .acoes>*+*,.sem-gap .dia header strong,.sem-gap .p>*+*,.sem-gap footer .larg>*+*{margin-left:8px}
+.sem-gap .dia header strong{margin:0 8px 0 0}.sem-gap .pontos i{margin:0 2px 2px 0}.sem-gap .filtros svg{margin-right:7px}.sem-gap .tit i{margin-right:5px}
+.sem-gap .acoes .botao{margin-left:auto}.sem-gap .setor h3 small{margin-left:auto}
+.sem-gap .cta>*{margin:0 10px 10px 0}.sem-gap .filtros button>span{margin-left:7px}.mes+.bloco button{flex:none}

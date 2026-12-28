@@ -39,6 +39,13 @@ As outras opções estão em `.env.example` e entram em **Environment** no Rende
 - Para o link chegar por e-mail, preencha `RESEND_API_KEY` e `EMAIL_FROM`. Sem isso, copie o link no painel.
 - Faça uma compra de teste em cada plataforma antes de divulgar.
 
+## Celulares
+
+Funciona no navegador, sem loja de aplicativos, em iPhone e Android. O alvo é iOS 11.3 e Chrome 64 (2018) para cima; em algo mais antigo aparece um aviso para atualizar o navegador. Para virar um ícone na tela inicial:
+
+- **iPhone:** abrir no Safari, Compartilhar, Adicionar à Tela de Início.
+- **Android:** abrir no Chrome, menu de três pontos, Adicionar à tela inicial.
+
 ## Antes de vender
 
 - Escreva a política de privacidade e os termos de uso. O app guarda dados pessoais, inclusive consultas médicas (LGPD), e o texto digitado passa pela API da Anthropic.
@@ -54,4 +61,4 @@ npm test
 npm run demo     # gera data/demo.html, a demonstração em um arquivo só
 ```
 
-Node, Express e SQLite (`node:sqlite`), sem etapa de compilação. As regras de datas e o organizador sem IA ficam em `public/organizar.js`, usado pelo servidor e pelo navegador. As instruções da IA ficam em `src/ia.js`. O modelo padrão é trocado por `AI_MODEL`.
+Node, Express e SQLite (`node:sqlite`). Edite sempre `public/`: `scripts/montar.js` converte para navegadores antigos e grava em `dist/`, que é o que o servidor entrega (`npm start` já faz isso). As regras de datas e o organizador sem IA ficam em `public/organizar.js`, usado pelo servidor e pelo navegador. As instruções da IA ficam em `src/ia.js`. O modelo padrão é trocado por `AI_MODEL`.

@@ -19,7 +19,7 @@ const DESENHOS = {
   beleza: '<path d="M12 21c-5 0-8-3-8-8 4 0 7 2 8 8zM12 21c5 0 8-3 8-8-4 0-7 2-8 8zM12 15c-3-4-3-8 0-12 3 4 3 8 0 12z"/>',
   outros: '<path d="M5 4h14v11l-5 5H5zM14 20v-5h5"/>',
 };
-const setorDe = (id) => SETORES.find((s) => s.id === id) ?? SETORES.at(-1);
+const setorDe = (id) => SETORES.find((s) => s.id === id) ?? SETORES[SETORES.length - 1];
 const icone = (id) => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="color:${setorDe(id).cor}">${DESENHOS[id] ?? DESENHOS.outros}</svg>`;
 
 const utc = (iso) => new Date(iso + 'T12:00:00Z');
@@ -93,7 +93,7 @@ function mostraResultado() {
   if (!l.length) return;
   r.innerHTML = `<div class="cab"><h2>${l.length === 1 ? 'Coloquei 1 item no lugar' : `Coloquei ${l.length} itens no lugar`}</h2><span><button type="button" data-res="desfaz">Desfazer</button><button type="button" data-res="fecha">Fechar</button></span></div>
     ${r.dataset.modo === 'simples' ? '<p>Desta vez organizei sem a IA, de um jeito mais simples. Dê uma conferida.</p>' : ''}
-    <ul>${l.map((i) => `<li><button type="button" data-edita="${i.id}">${icone(i.setor)}<span>${esc(i.titulo)}</span><small>${i.data ? esc(quando(i.data)) + (i.hora ? ', ' + hora(i.hora) : '') : 'sem dia'}</small></button></li>`).join('')}</ul>`;
+    <ul>${l.map((i) => `<li><button type="button" data-edita="${i.id}"><span>${icone(i.setor)}<span>${esc(i.titulo)}</span><small>${i.data ? esc(quando(i.data)) + (i.hora ? ', ' + hora(i.hora) : '') : 'sem dia'}</small></span></button></li>`).join('')}</ul>`;
 }
 const atualiza = () => { desenha(); mostraResultado(); };
 
@@ -162,7 +162,8 @@ $('ed-setor').innerHTML = SETORES.map((s) => `<option value="${s.id}">${s.nome}<
 $('ed-fechar').onclick = () => $('editor').close();
 $('ed-form').addEventListener('submit', async (e) => {
   e.preventDefault();
-  const v = Object.fromEntries(['titulo', 'setor', 'data', 'hora', 'nota', 'repete'].map((c) => [c, $('ed-' + c).value]));
+  const v = {};
+  for (const c of ['titulo', 'setor', 'data', 'hora', 'nota', 'repete']) v[c] = $('ed-' + c).value;
   let t = $('ed-valor').value.replace(/[R$\s]/g, '');
   if (t.includes(',') || /^\d{1,3}(\.\d{3})+$/.test(t)) t = t.replace(/\./g, '').replace(',', '.');
   if (t && !/^\d+(\.\d+)?$/.test(t)) { $('ed-erro').textContent = 'Confira o valor. Exemplo: 120,50'; return; }
@@ -200,10 +201,11 @@ async function comeca() {
   await carrega();
 }
 tenta(comeca);
+window.desafogaAbriu = true;
 // Celular e computador abertos ao mesmo tempo: busca o que mudou ao voltar para a tela.
 let dia = hoje();
 document.addEventListener('visibilitychange', () => {
-  if (document.hidden || $('editor').open) return;
+  if (document.hidden || $('editor').hasAttribute('open')) return;
   if (dia !== hoje()) { dia = base = diaMes = hoje(); }
   if (demo) desenha(); else carrega().catch(() => {});
 });

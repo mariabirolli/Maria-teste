@@ -11,7 +11,7 @@ const PORTA = process.env.PORT || 3000;
 const BASE = (process.env.BASE_URL || process.env.RENDER_EXTERNAL_URL || `http://localhost:${PORTA}`).replace(/\/$/, '');
 const SEGURO = BASE.startsWith('https://');
 const LIMITE_IA = Number(process.env.AI_DAILY_LIMIT) || 30;
-const pub = fileURLToPath(new URL('../public/', import.meta.url));
+const pub = fileURLToPath(new URL('../dist/', import.meta.url));
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 const link = (u) => (/^(https:\/\/|mailto:)/.test(u ?? '') ? u : '');

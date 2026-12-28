@@ -95,10 +95,13 @@ const CORTE = new RegExp(`(?:\\s*,\\s*|\\s+)(?:e\\s+)?(?=${LIGA}(?:${INICIO})\\b
 
 function separa(texto) {
   const pedacos = [];
-  for (const linha of texto.normalize('NFC').split(/[\n;]+|(?<!\d)\.(?!\d)|\.(?=\s|$)/)) {
+  for (const linha of texto.normalize('NFC').split(/[\n;]+|\.(?!\d)/)) {
     const n = norm(linha);
     let ini = 0;
-    for (const m of n.matchAll(CORTE)) {
+    let m;
+    CORTE.lastIndex = 0;
+    // Sem matchAll nem lookbehind: iPhones antigos não entendem.
+    while ((m = CORTE.exec(n))) {
       // Só um espaço não separa: "preciso ligar", "tenho dentista".
       if (!/,|\be\s/.test(m[0]) && !/^\s+(?:ai|depois|tambem)\b/.test(n.slice(m.index))) continue;
       pedacos.push(linha.slice(ini, m.index));
@@ -106,7 +109,7 @@ function separa(texto) {
     }
     pedacos.push(linha.slice(ini));
   }
-  return pedacos.map((p) => p.trim()).filter((p) => /[\p{L}\d]/u.test(p));
+  return pedacos.map((p) => p.trim()).filter((p) => /[a-zà-ÿ\d]/i.test(p));
 }
 
 const REGRAS = [
