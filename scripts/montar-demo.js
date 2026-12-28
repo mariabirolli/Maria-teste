@@ -9,7 +9,7 @@ const html = le('app.html')
   .replace('<a class="marca" href="/">Desafoga</a>', '<span class="marca">Desafoga</span>')
   .replace(/<link rel="icon".*\n/, () => `<script>${le('antigo.js')}</script>\n`).replace(/<script defer.*<\/script>\n/, '')
   .replace('<link rel="stylesheet" href="estilo.css">', () => `<style>${css}</style>`)
-  .replace('</body>', () => `<script>\n${le('app.js')}</script>\n</body>`);
+  .replace('</body>', () => `<script>\nwindow.desafogaDemo = true;\n${le('app.js')}</script>\n</body>`);
 mkdirSync('data', { recursive: true });
 writeFileSync('data/demo.html', html);
 console.log('Pronto: data/demo.html');

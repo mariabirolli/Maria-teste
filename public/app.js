@@ -4,7 +4,7 @@ import { criaApi } from './api.js';
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 const hoje = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
-const demo = 'demo' in document.documentElement.dataset;
+const demo = 'demo' in document.documentElement.dataset || !!window.desafogaDemo;
 const api = criaApi(demo, hoje());
 
 const DESENHOS = {
