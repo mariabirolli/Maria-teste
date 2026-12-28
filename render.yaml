@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: desafoga
+    runtime: node
+    plan: starter
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /saude
+    disk:
+      name: dados
+      mountPath: /dados
+      sizeGB: 1
+    envVars:
+      - { key: NODE_VERSION, value: "22.24.0" }
+      - { key: DB_PATH, value: /dados/desafoga.db }
+      - { key: ADMIN_EMAIL, sync: false }
+      - { key: ADMIN_PASSWORD, sync: false }
+      - { key: ANTHROPIC_API_KEY, sync: false }

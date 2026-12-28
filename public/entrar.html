@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Entrar no Desafoga</title>
+<link rel="icon" href="icone.svg"><link rel="stylesheet" href="estilo.css"><script type="module" src="entrar.js"></script>
+<style>body{background:var(--campo);display:grid;grid-template-rows:auto 1fr}main{width:min(440px,100% - 32px);margin:auto;padding-block:24px 60px}main form{display:grid;gap:16px;background:var(--papel);border-radius:22px;padding:26px}</style></head>
+<body><header class="topo"><div class="larg"><a class="marca" href="/">Desafoga</a></div></header><main>
+<form id="f-entrar"><h1>Que bom ver você</h1>
+<label class="c">E-mail<input id="email" type="email" autocomplete="username" required></label>
+<label class="c">Senha<input id="senha" type="password" autocomplete="current-password" required></label>
+<p class="aviso" id="msg" role="alert"></p><button class="botao">Entrar</button>
+<button type="button" id="pedir">Primeiro acesso ou esqueci a senha</button><p><!--CONTATO--></p></form>
+<form id="f-link" hidden><h1>Receber link de acesso</h1><p>Use o mesmo e-mail da compra. Enviamos um link para você criar sua senha.</p>
+<label class="c">E-mail<input id="email2" type="email" autocomplete="email" required></label>
+<p class="aviso" id="msg2" role="alert"></p><button class="botao">Enviar link</button><button type="button" id="voltar">Voltar</button><p><!--CONTATO--></p></form>
+<form id="f-senha" hidden><h1>Crie sua senha</h1><p id="quem"></p><input id="usuario" type="email" autocomplete="username" hidden>
+<label class="c">Como quer ser chamada<input id="nome" autocomplete="given-name" maxlength="100"></label>
+<label class="c">Senha, com 8 caracteres ou mais<input id="nova" type="password" autocomplete="new-password" minlength="8" maxlength="200" required></label>
+<p class="aviso" id="msg3" role="alert"></p><button class="botao">Salvar e entrar</button></form>
+</main></body></html>

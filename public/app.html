@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Minha semana no Desafoga</title>
+<link rel="icon" href="icone.svg">
+<link rel="stylesheet" href="estilo.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header class="topo"><div class="larg"><a class="marca" href="/">Desafoga</a><button id="conta" type="button">Minha conta</button></div></header>
+<section class="despejo"><div class="larg">
+  <h1>O que está na sua cabeça?</h1>
+  <form id="despejo">
+    <textarea id="texto" maxlength="5000" aria-label="Escreva tudo o que precisa lembrar" placeholder="Escreva de qualquer jeito: dentista dia 12 às 15h, comprar giló na quinta, pagar a conta de água dia 5…"></textarea>
+    <div class="linha"><button class="botao" id="organizar">Organizar para mim</button><span id="estado" role="status"></span></div>
+  </form>
+  <div class="resultado" id="resultado" hidden></div>
+</div></section>
+<main class="larg">
+  <div class="barra">
+    <div class="abas" id="abas"><button type="button" data-aba="semana">Semana</button><button type="button" data-aba="mes">Mês</button><button type="button" data-aba="setores">Setores</button></div>
+    <div class="periodo" id="periodo"></div>
+  </div>
+  <div class="filtros" id="filtros"></div>
+  <div class="conteudo" id="conteudo"></div>
+</main>
+<dialog id="editor" aria-labelledby="ed-t"><form id="ed-form">
+  <h2 id="ed-t">Editar</h2>
+  <label class="c">O que é<input id="ed-titulo" maxlength="200" required></label>
+  <label class="c">Setor<select id="ed-setor"></select></label>
+  <div class="dois"><label class="c">Dia<input id="ed-data" type="date"></label><label class="c">Hora<input id="ed-hora" type="time"></label></div>
+  <div class="dois"><label class="c">Valor (R$)<input id="ed-valor" inputmode="decimal" placeholder="0,00"></label>
+  <label class="c">Repete<select id="ed-repete"><option value="">Não repete</option><option value="diaria">Todo dia</option><option value="semanal">Toda semana</option><option value="mensal">Todo mês</option><option value="anual">Todo ano</option></select></label></div>
+  <label class="c">Anotação<textarea id="ed-nota" rows="2" maxlength="1000"></textarea></label>
+  <p class="aviso" id="ed-erro" role="alert"></p>
+  <div class="acoes"><button type="button" id="ed-apagar">Apagar</button><button type="button" id="ed-fechar">Cancelar</button><button class="botao">Salvar</button></div>
+</form></dialog>
+<dialog id="dconta" aria-labelledby="dc-t"><form id="dc-form">
+  <h2 id="dc-t">Minha conta</h2><p id="dc-quem"></p><p id="dc-admin" hidden><a href="/admin">Abrir o painel da loja</a></p><p><!--CONTATO--></p>
+  <p>O que você escreve é lido por uma inteligência artificial (Claude, da Anthropic) só para organizar os seus itens.</p>
+  <div class="acoes"><button type="button" id="dc-fechar">Voltar</button><button type="button" class="botao" id="dc-sair">Sair</button></div>
+  <details id="dc-zona"><summary>Apagar minha conta e tudo o que está nela</summary>
+    <div style="display:grid;gap:12px;padding-top:12px"><p>Isso não tem volta. Digite sua senha para confirmar.</p>
+    <label class="c">Senha<input id="dc-senha" type="password" autocomplete="current-password"></label><p class="aviso" id="dc-erro" role="alert"></p><button type="button" class="botao leve" id="dc-apagar">Apagar tudo para sempre</button></div></details>
+</form></dialog>
+<div class="recado" id="recado" role="status" hidden></div>
+</body>
+</html>

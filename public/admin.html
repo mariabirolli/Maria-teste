@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Painel da loja Desafoga</title>
+<link rel="icon" href="icone.svg"><link rel="stylesheet" href="estilo.css"><script type="module" src="admin.js"></script>
+<style>main{padding-block:28px 80px;display:grid;gap:24px}#novo{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));align-items:end}.p{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;padding:12px 0;border-top:1.5px solid var(--linha)}.p div{flex:1 1 240px;overflow-wrap:anywhere}.p small{display:block;color:var(--suave);font-size:14px}#link{display:grid;gap:10px}</style></head>
+<body><header class="topo"><div class="larg"><a class="marca" href="/app">Desafoga</a><a href="/app" style="color:inherit">Minha semana</a></div></header>
+<main class="larg"><h1>Compradoras</h1><p id="estado"></p>
+<form id="novo"><label class="c">E-mail da compradora<input id="email" type="email" required></label><label class="c">Nome<input id="nome" maxlength="100"></label><button class="botao">Liberar acesso</button></form>
+<p class="aviso" id="msg" role="alert"></p>
+<div id="link" class="aviso" hidden><p id="link-t"></p><input id="link-v" readonly aria-label="Link de acesso"><button type="button" class="botao" id="copiar">Copiar link</button></div>
+<label class="c">Procurar<input id="busca" type="search"></label><div id="lista"></div></main></body></html>

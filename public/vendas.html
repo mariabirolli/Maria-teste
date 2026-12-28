@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Desafoga: sua semana organizada</title>
+<meta name="description" content="Escreva tudo o que está na cabeça, de qualquer jeito. O Desafoga separa contas, compras, consultas e compromissos por setor, dia e hora.">
+<link rel="icon" href="icone.svg"><link rel="stylesheet" href="estilo.css">
+<style>
+.heroi{background:var(--campo);padding-block:clamp(20px,4vw,52px) clamp(44px,6vw,84px)}
+.heroi .larg{display:grid;gap:36px;align-items:center}
+.heroi h1{font-size:clamp(38px,6.400vw,68px);line-height:1}.heroi .t{display:grid;gap:20px;font-size:19px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.preco{font:700 24px Gabarito,sans-serif}.breve{font-weight:700}
+.cena{position:relative;display:grid;gap:0;max-width:560px;width:100%;margin-inline:auto}
+.bilhete{background:#ffe36e;color:#2f0b1e;padding:22px 24px 30px;width:82%;rotate:-3deg;font-size:19px;line-height:1.4;border-radius:4px 4px 34px 4px;box-shadow:0 10px 0 -4px #2f0b1e26}
+.quadro{background:var(--papel);border-radius:22px;padding:18px 20px;width:88%;margin:-14px 0 0 auto;position:relative;box-shadow:0 12px 0 -4px #2f0b1e26;list-style:none}
+.quadro li{display:grid;grid-template-columns:62px 1fr;gap:12px;padding:10px 0;align-items:center}.quadro li+li{border-top:1.5px solid var(--linha)}
+.quadro strong{font:700 30px/1 Gabarito,sans-serif;text-align:center}.quadro strong small{display:block;font:500 14px Figtree}
+.quadro small{color:var(--suave);font-size:15px;display:block}
+.faixa{padding-block:clamp(44px,6vw,80px)}.faixa h2{font-size:clamp(28px,4vw,42px);max-width:20ch}
+.passos{display:grid;gap:26px;margin-top:28px}.passos h3{font-size:22px;margin-bottom:6px}
+.set{list-style:none;padding:0;margin:28px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:0 32px}
+.set li{padding:14px 0;border-top:1.5px solid #ffffff40}.set b{display:block;font:650 20px Gabarito,sans-serif}
+.escura{background:light-dark(#5a0f35,#3a0c23);color:#ffeef4}
+details{border-top:1.5px solid var(--linha);padding:4px 0}summary{cursor:pointer;font:650 19px Gabarito,sans-serif;padding:14px 0}details p{padding-bottom:16px;max-width:65ch}
+.fim{background:var(--campo)}.fim .larg{display:grid;gap:20px;justify-items:start}
+footer .larg{display:flex;flex-wrap:wrap;gap:8px 24px;padding-block:24px}
+@media(min-width:860px){.heroi .larg{grid-template-columns:1.050fr 1fr}.passos{grid-template-columns:repeat(3,1fr)}.duas{display:grid;grid-template-columns:1fr 1.600fr;gap:40px}}
+</style></head>
+<body>
+<header class="topo"><div class="larg"><a class="marca" href="/">Desafoga</a><a href="/entrar" style="color:inherit;font-weight:600">Já sou cliente</a></div></header>
+<section class="heroi"><div class="larg">
+ <div class="t"><h1>Tire a semana da cabeça</h1><p>Escreva tudo de uma vez, do jeito que vier. O Desafoga entende, separa por setor e coloca cada coisa no dia e na hora certos.</p><!--PRECO--><div class="cta"><!--COMPRAR--><a class="botao leve" href="/demo">Experimentar agora</a></div></div>
+ <div class="cena"><p class="bilhete">ah consulta médica dia doze às 3 da tarde, comprar giló na quinta e pagar a conta de água dia 20, 120 reais</p>
+ <ul class="quadro"><li><strong>12<small>15h</small></strong><span><b>Consulta médica</b><small>Saúde</small></span></li><li><strong>14<small>quinta</small></strong><span><b>Comprar giló</b><small>Mercado e compras</small></span></li><li><strong>20<small>dia todo</small></strong><span><b>Pagar a conta de água</b><small>Contas a pagar, R$&nbsp;120,00</small></span></li></ul></div>
+</div></section>
+<section class="faixa"><div class="larg"><h2>Você só escreve. O resto se arruma.</h2><div class="passos">
+ <div><h3>Despeje tudo</h3><p>Uma frase ou vinte, misturadas. Pode ditar pelo microfone do teclado do celular.</p></div>
+ <div><h3>A IA organiza</h3><p>Ela reconhece o que é conta, compra, consulta ou compromisso, e lê dia, hora, valor e o que se repete.</p></div>
+ <div><h3>Marque o que cumpriu</h3><p>Veja por semana, por mês ou por setor. O que atrasou fica no topo, para não sumir.</p></div></div></div></section>
+<section class="faixa escura"><div class="larg"><h2>Um setor para cada parte da vida</h2><ul class="set">
+ <li><b>Contas a pagar</b>Com valor e o total da semana</li><li><b>Mercado e compras</b>Da feira ao presente de aniversário</li><li><b>Saúde</b>Consultas, exames e remédios</li><li><b>Pets</b>Ração, banho, tosa e veterinário</li><li><b>Família e filhos</b>Escola, reuniões e passeios</li><li><b>Casa</b>Limpeza, consertos e roupas</li><li><b>Trabalho e estudos</b>Reuniões, entregas e provas</li><li><b>Beleza e bem-estar</b>Unha, cabelo e academia</li><li><b>Compromissos</b>Festas, viagens e burocracias</li></ul></div></section>
+<section class="faixa"><div class="larg duas"><h2>Perguntas comuns</h2><div>
+ <details open><summary>Preciso instalar alguma coisa?</summary><p>Não. Funciona no navegador do celular, do tablet e do computador, com o mesmo login.</p></details>
+ <details><summary>E se a IA colocar algo no lugar errado?</summary><p>Toque no item para mudar setor, dia, hora ou valor. Também dá para desfazer tudo de uma vez.</p></details>
+ <details><summary>E as contas que se repetem todo mês?</summary><p>Escreva “pagar internet todo dia 10”. Quando você marca como paga, a do mês seguinte já aparece.</p></details>
+ <details><summary>Alguém mais vê o que eu escrevo?</summary><p>Outras clientes não: cada uma tem seu login e só vê os próprios itens. O texto é processado pela IA Claude, da Anthropic, para ser organizado. Você pode apagar sua conta e todos os itens quando quiser.</p></details>
+ <details><summary>Como recebo o acesso?</summary><p>Depois da compra confirmada, você recebe um link para criar sua senha.</p></details></div></div></section>
+<section class="faixa fim"><div class="larg"><h2>Comece com o que está na sua cabeça agora</h2><!--PRECO--><div class="cta"><!--COMPRAR--><a class="botao leve" href="/demo">Experimentar agora</a></div></div></section>
+<footer><div class="larg"><span>Desafoga</span><a href="/entrar">Entrar</a><!--CONTATO--></div></footer>
+</body></html>
